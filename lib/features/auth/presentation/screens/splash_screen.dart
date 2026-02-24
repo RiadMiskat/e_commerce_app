@@ -1,4 +1,5 @@
 import 'package:e_commerce/app/extensions/localization_extension.dart';
+import 'package:e_commerce/features/shared/presentation/widget/language_change_switch.dart';
 import 'package:e_commerce/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -18,7 +19,13 @@ class _SplashScreenState extends State<SplashScreen> {
     ),
 
       body: Center(
-        child: Text(context.localization.hello ),
+       child: Column(
+         mainAxisSize: MainAxisSize.min,
+         children: [
+            Text(context.localization.hello),
+
+         ],
+       ),
       ),
     );
   }
