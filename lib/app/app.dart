@@ -1,5 +1,9 @@
+import 'package:e_commerce/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import '../features/auth/presentation/screens/splash_screen.dart';
 
 
 class CraftyBay extends StatefulWidget {
@@ -19,7 +23,20 @@ class _CraftyBayState extends State<CraftyBay> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      locale: Locale('bn'),
+      supportedLocales: [
+        Locale('en'), // English
+        Locale('bn'), // Bengali
+      ],
+
      navigatorObservers: [observer],
+      home: SplashScreen(),
     );
   }
 }
