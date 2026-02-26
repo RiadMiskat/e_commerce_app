@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-
 import '../features/auth/presentation/screens/splash_screen.dart';
+import 'app_colors.dart';
+import 'app_theme.dart';
 
 
 class CraftyBay extends StatefulWidget {
@@ -41,6 +42,9 @@ class _CraftyBayState extends State<CraftyBay> {
           locale: languageController.currentLocale,
           supportedLocales: languageController.supportedLocales,
 
+          theme: AppTheme.lightThemeData,
+          darkTheme: AppTheme.darkThemeData,
+          themeMode: ThemeMode.light,
 
           home: SplashScreen(),
         );

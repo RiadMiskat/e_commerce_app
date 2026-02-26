@@ -1,4 +1,5 @@
 import 'package:e_commerce/app/app.dart';
+import 'package:e_commerce/app/utils/app_version_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -19,6 +20,7 @@ void main() async {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
+  AppVersionService.getCurrentAppVersion();
   runApp(const CraftyBay());
 }
 
