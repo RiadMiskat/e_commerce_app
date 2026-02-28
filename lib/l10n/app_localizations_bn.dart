@@ -12,5 +12,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hello => 'হ্যালো';
 
   @override
-  String get selectLanguage => 'Select Language  bn ';
+  String get selectLanguage => 'ভাষা নির্বাচন করুন';
+
+  @override
+  String get version => 'Version bn';
+
+  @override
+  String get welcome => 'আবার স্বাগতম।';
+
+  @override
+  String get loginHeadline => 'আপনার ইমেইল এবং পাসওয়ার্ড লিখুন।';
 }

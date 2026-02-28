@@ -1,5 +1,7 @@
 {
   "hello"  : "Hello",
-  "selectLanguage" : "Select Language"
-  "version" : "Version"
+  "selectLanguage" : "Select Language",
+  "version" : "Version",
+  "welcome" : "Welcome Back",
+  "loginHeadline"  : "Please enter your email and password"
 }

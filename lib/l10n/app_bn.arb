@@ -1,5 +1,7 @@
 {
   "hello"  : "হ্যালো",
-  "selectLanguage" : "Select Language  bn "
-  "version" : "Version bn"
+  "selectLanguage" : "ভাষা নির্বাচন করুন",
+  "version" : "Version bn",
+   "welcome" : "আবার স্বাগতম।",
+    "loginHeadline"  : "আপনার ইমেইল এবং পাসওয়ার্ড লিখুন।"
 }
