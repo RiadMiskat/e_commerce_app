@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+import 'package:e_commerce/app/app_colors.dart';
+
+
+import '../../../../app/constants.dart';
+
+class ProductCard extends StatelessWidget {
+  const ProductCard({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.white,
+      elevation: 2,
+      shadowColor: AppColors.themeColor.withOpacity(0.9),
+      child: SizedBox(
+        width: 130,
+        child: Column(
+          children: [
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                  color: AppColors.themeColor.withOpacity(0.01),
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(8),
+                      topRight: Radius.circular(8)
+                  )
+              ),
+              child: Image.asset('assets/shoes/1.jpg',height:130, width: 150),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 4,
+                children: [
+                  Text('Sprint Mens Sports Shoe',maxLines: 1, style: TextStyle(
+                      overflow: TextOverflow.ellipsis
+                  ),),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('${takaSign} 2990', style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.themeColor
+                      ),),
+
+                      Wrap(
+                        children: [
+                          Icon(Icons.star, size: 16, color: Colors.amber,),
+                          Text('4.5'),
+                        ],
+                      ),
+                      Card(
+                        color: AppColors.themeColor,
+                        shape: RoundedRectangleBorder(
+                            borderRadius:   BorderRadius.circular(4)
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: Icon(Icons.favorite_outline, size: 14,color: Colors.white,),
+                        ),
+                      )
+                    ],
+                  )
+                ],
+
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

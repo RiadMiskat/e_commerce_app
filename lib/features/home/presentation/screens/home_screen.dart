@@ -1,5 +1,6 @@
-
+import 'package:e_commerce/app/app_colors.dart';
 import 'package:e_commerce/app/asset_paths.dart';
+import 'package:e_commerce/app/constants.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/app_bar_icon_button.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/home_banner_slider.dart';
 import 'package:e_commerce/features/shared/presentation/controllers/main_nav_controller.dart';
@@ -7,9 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 
+import '../../../shared/presentation/widget/product_card.dart';
 import '../../../shared/presentation/widget/product_category_item.dart';
 import 'package:get/get.dart';
-
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,9 +20,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,14 +28,13 @@ class _HomeScreenState extends State<HomeScreen> {
         title: SvgPicture.asset(AssetPaths.logoNavSvg),
 
         actions: [
-          AppBarIconButton(onTap: () {  }, iconData: Icons.person,),
-          AppBarIconButton(onTap: () {  }, iconData: Icons.call,),
-          AppBarIconButton(onTap: () {  }, iconData: Icons.notifications_on_outlined,),
-
-
+          AppBarIconButton(onTap: () {}, iconData: Icons.person),
+          AppBarIconButton(onTap: () {}, iconData: Icons.call),
+          AppBarIconButton(
+            onTap: () {},
+            iconData: Icons.notifications_on_outlined,
+          ),
         ],
-
-
       ),
 
       body: SingleChildScrollView(
@@ -47,24 +44,21 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const SizedBox(height: 13),
               _buildSearchBar(),
-                const SizedBox(height: 13),
+              const SizedBox(height: 13),
               HomeBannerSlider(),
               _buildSectionHeader(
-                  title: 'Categories',
-                onTapSeeAll: (){
-                    Get.find<MainNavController>().moveToCategory();
-                }
+                title: 'Categories',
+                onTapSeeAll: () {
+                  Get.find<MainNavController>().moveToCategory();
+                },
               ),
               _buildCategoryList(),
-              _buildSectionHeader(
-                  title: 'New',
-                  onTapSeeAll: (){}
-              ),
-              _buildSectionHeader(
-                  title: 'Popular',
-                  onTapSeeAll: (){}
-              ),
-
+              _buildSectionHeader(title: 'New', onTapSeeAll: () {}),
+              _buildNewPrroductList(),
+              _buildSectionHeader(title: 'Popular', onTapSeeAll: () {}),
+              _buildPopularPrroductList(),
+              _buildSectionHeader(title: 'Special', onTapSeeAll: () {}),
+              _builSpecialPrroductList(),
             ],
           ),
         ),
@@ -74,59 +68,74 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildCategoryList() {
     return SizedBox(
-              height: 120,
-              child: ListView.separated(
-                itemCount: 10,
-                  primary: false,
-                  shrinkWrap: true,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context , index) {
-                  return ProductCategoryItem();
-                },
+      height: 120,
+      child: ListView.separated(
+        itemCount: 10,
+        primary: false,
+        shrinkWrap: true,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return ProductCategoryItem();
+        },
 
-                separatorBuilder: (context , index) {
-                  return SizedBox(width: 10,);
-                },
-              ),
-            );
+        separatorBuilder: (context, index) {
+          return SizedBox(width: 10);
+        },
+      ),
+    );
   }
 
-  Widget _buildSectionHeader({required String title, required VoidCallback onTapSeeAll}) {
+  Widget _buildNewPrroductList() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [1, 2, 3, 4, 5, 6].map((e) => ProductCard()).toList(),
+      ),
+    );
+  }
+
+  Widget _buildPopularPrroductList() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [1, 2, 3, 4, 5, 6].map((e) => ProductCard()).toList(),
+      ),
+    );
+  }
+
+  Widget _builSpecialPrroductList() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [1, 2, 3, 4, 5, 6].map((e) => ProductCard()).toList(),
+      ),
+    );
+  }
+
+  Widget _buildSectionHeader({
+    required String title,
+    required VoidCallback onTapSeeAll,
+  }) {
     return Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-
-              Text(title, style: Theme.of(context).textTheme.titleMedium,),
-              TextButton(onPressed: onTapSeeAll, child: Text('See All'))
-            ],
-          );
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        TextButton(onPressed: onTapSeeAll, child: Text('See All')),
+      ],
+    );
   }
-
-
-
 
   TextField _buildSearchBar() {
     return TextField(
-            onSubmitted : (String? text) {
-
-            },
-          textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: 'Search',
-              fillColor: Colors.grey.shade200,
-              filled: true,
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide.none
-              ),
-              prefixIcon: Icon(Icons.search),
-
-            ),
-          );
+      onSubmitted: (String? text) {},
+      textInputAction: TextInputAction.search,
+      decoration: InputDecoration(
+        hintText: 'Search',
+        fillColor: Colors.grey.shade200,
+        filled: true,
+        enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
+        prefixIcon: Icon(Icons.search),
+      ),
+    );
   }
 }
-
-
-
-
-
-
