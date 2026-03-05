@@ -1,4 +1,5 @@
-import 'package:e_commerce/features/products/product_list_screen.dart';
+import 'package:e_commerce/features/products/presentation/screens/product_details_screen.dart';
+import 'package:e_commerce/features/products/presentation/screens/product_list_screen.dart';
 import 'package:flutter/material.dart';
 import '../features/auth/presentation/screens/sign_in_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
@@ -23,6 +24,10 @@ Route<dynamic>? Function(RouteSettings)? onGenerateRoute = (RouteSettings settin
   else if (settings.name ==  ProductListScreen.name) {
     final category = settings.arguments as String;
     screen =ProductListScreen(categoryName: category);
+  }
+  else if (settings.name ==  ProductDetailsScreen.name) {
+
+    screen =ProductDetailsScreen();
   }
   return MaterialPageRoute(builder: (ctx) => screen);
 };
