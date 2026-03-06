@@ -14,6 +14,8 @@ class CraftyBay extends StatefulWidget {
   const CraftyBay({super.key});
 
 
+ static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
   static LanguageController languageController = LanguageController();
   @override
   State<CraftyBay> createState() => _CraftyBayState();
@@ -32,6 +34,7 @@ class _CraftyBayState extends State<CraftyBay> {
       init: CraftyBay.languageController,
       builder: (languageController) {
         return GetMaterialApp(
+          navigatorKey: CraftyBay.navigatorKey,
           debugShowCheckedModeBanner: false,
           localizationsDelegates: [
             AppLocalizations.delegate,
