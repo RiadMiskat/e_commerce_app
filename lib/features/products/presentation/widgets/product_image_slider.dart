@@ -39,7 +39,6 @@ class _ProductImageSliderState extends State<ProductImageSlider> {
                    color: Colors.grey.shade300,
                     alignment: Alignment.center,
 
-
                     child: Text('text $i', style: TextStyle(fontSize: 16.0),)
                 );
               },

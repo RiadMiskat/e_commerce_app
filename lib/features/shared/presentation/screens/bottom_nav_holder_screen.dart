@@ -1,6 +1,8 @@
+import 'package:e_commerce/features/carts/presentation/screens/cart_screen.dart';
 import 'package:e_commerce/features/home/presentation/screens/home_screen.dart';
 import 'package:e_commerce/features/shared/presentation/controllers/main_nav_controller.dart';
 import 'package:e_commerce/features/shared/presentation/screens/category/presentation/screens/category_list_screen.dart';
+import 'package:e_commerce/features/wishlist/presentation/screens/wish_list_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,8 +20,8 @@ class _BottomNavHolderScreenState extends State< BottomNavHolderScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     CategoryListScreen(),
-    HomeScreen(),
-    HomeScreen(),
+    CartScreen(),
+    WishListScreen(),
   ];
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class _BottomNavHolderScreenState extends State< BottomNavHolderScreen> {
         NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
         NavigationDestination(icon: Icon(Icons.dashboard_customize_outlined), label: 'Categories'),
         NavigationDestination(icon: Icon(Icons.shopping_cart), label: 'Cart'),
-        NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+        NavigationDestination(icon: Icon(Icons.outbond_outlined), label: 'Wish List'),
         ]
         )
         ,
