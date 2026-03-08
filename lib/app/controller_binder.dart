@@ -7,10 +7,13 @@ import 'package:get/get.dart';
 import 'package:e_commerce/features/shared/presentation/controllers/main_nav_controller.dart';
 import 'package:e_commerce/features/auth/presentation/controllers/verify_otp_controller.dart';
 
+import 'controllers/auth_controller.dart';
+
 class ControllerBinding  extends Bindings{
 
   @override
   void dependencies() {
+    Get.put(AuthController());
     Get.put(MainNavController());
     Get.put(setUpNetworkClient());
     Get.put(SignUpController());

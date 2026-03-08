@@ -2,6 +2,7 @@ import 'package:e_commerce/core/models/network_response.dart';
 import 'package:e_commerce/core/services/network_caller.dart';
 
 import 'package:e_commerce/features/auth/data/models/verify_otp_request_model.dart';
+import 'package:e_commerce/features/shared/data/models/user_model.dart';
 import 'package:get/get.dart';
 
 import '../../../../app/urls.dart';
@@ -9,9 +10,14 @@ import '../../../../app/urls.dart';
 class VerifyOtpController extends GetxController {
   bool _verifyOtpInProgress = false;
   String? _errorMessage;
+  UserModel? _userModel;
+  String? _accessToken;
   String? get errorMessage => _errorMessage;
 
   bool get verifyOtpInProgress => _verifyOtpInProgress;
+
+  UserModel?  get userModel => _userModel;
+  String? get accessToken => _accessToken;
 
   Future<bool> verifyOtp(VerifyOtpRequestModel model) async {
     bool isSuccess = false;
@@ -20,11 +26,13 @@ class VerifyOtpController extends GetxController {
     final NetworkResponse response = await Get.find<NetworkCaller>()
         .postRequest(url: Urls.verifyOtpUrl, body: model.toJson());
 
-    if(response.isSuccess){
+    if (response.isSuccess) {
       _errorMessage = null;
+      _userModel = UserModel.fromJson(response.body!['data']['user']);
+      _accessToken = response.body!['data']['token'];
       isSuccess = true;
     } else {
-      _errorMessage = response.body?['msg'] ??response.errorMessage;
+      _errorMessage = response.body?['msg'] ?? response.errorMessage;
     }
     _verifyOtpInProgress = false;
     update();
@@ -32,5 +40,7 @@ class VerifyOtpController extends GetxController {
   }
 }
 
+// userModel = UserModel.fromMap(response.body!['data']['user'] as Map<String, dynamic>);
 
-
+//userModel = UserModel.fromJson(response.body!['data']['user']);
+//that one from ostad

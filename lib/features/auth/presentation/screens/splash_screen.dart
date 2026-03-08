@@ -1,12 +1,10 @@
-
+import 'package:e_commerce/app/controllers/auth_controller.dart';
 import 'package:e_commerce/app/utils/app_version_service.dart';
 import 'package:e_commerce/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:e_commerce/features/auth/presentation/widgets/app_logo.dart';
 import 'package:e_commerce/features/shared/presentation/screens/bottom_nav_holder_screen.dart';
 import 'package:flutter/material.dart';
-
-
-
+import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -17,42 +15,41 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();
     _moveToNestScreen();
-
   }
 
-  Future<void>_moveToNestScreen() async {
-     await Future.delayed(const Duration(seconds: 3));
-     Navigator.pushReplacementNamed(context, SignUpScreen.name);
+  Future<void> _moveToNestScreen() async {
+    await Future.delayed(const Duration(seconds: 2));
+    bool isUserLoggedIn =
+        await Get.find<AuthController>().isUserAlreadyLoggedIn();
+    if (isUserLoggedIn) {
+      await Get.find<AuthController>().loadUserData();
+    }
+    Navigator.pushReplacementNamed(context, SignUpScreen.name);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-
       body: Center(
-       child: Column(
-         mainAxisSize: MainAxisSize.min,
-         children: [
-           Spacer(),
-          AppLogo(),
-           
-           Spacer(),
-           CircularProgressIndicator(),
-           const SizedBox(height: 12),
-           Text('Version ${AppVersionService.currentAppVersion}'),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Spacer(),
+            AppLogo(),
 
-           const SizedBox(height: 16),
+            Spacer(),
+            CircularProgressIndicator(),
+            const SizedBox(height: 12),
+            Text('Version ${AppVersionService.currentAppVersion}'),
 
-
-         ],
-       ),
+            const SizedBox(height: 16),
+          ],
+        ),
       ),
     );
   }
 }
-
