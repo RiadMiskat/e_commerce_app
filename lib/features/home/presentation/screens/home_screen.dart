@@ -1,9 +1,9 @@
-import 'package:e_commerce/app/app_colors.dart';
 import 'package:e_commerce/app/asset_paths.dart';
-import 'package:e_commerce/app/constants.dart';
+import 'package:e_commerce/features/home/presentation/controllers/home_slider_controller.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/app_bar_icon_button.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/home_banner_slider.dart';
 import 'package:e_commerce/features/shared/presentation/controllers/main_nav_controller.dart';
+import 'package:e_commerce/features/shared/presentation/widget/centered_circular_progress.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -45,7 +45,16 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 13),
               _buildSearchBar(),
               const SizedBox(height: 13),
-              HomeBannerSlider(),
+              GetBuilder<HomeSliderController>(
+                builder: (controller) {
+                  if (controller.getSlidersInProgress){
+                    return SizedBox(
+                        height: 180,
+                        child: CenteredCircularProgress());
+                  }
+                  return HomeBannerSlider(sliders: controller.sliders);
+                }
+              ),
               _buildSectionHeader(
                 title: 'Categories',
                 onTapSeeAll: () {
