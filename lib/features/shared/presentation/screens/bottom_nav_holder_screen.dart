@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../category/presentation/screens/category_list_screen.dart';
-
+import '../controllers/category_controller.dart';
 
 class BottomNavHolderScreen extends StatefulWidget {
   static const String name = '/bottom-nav-holder';
@@ -18,8 +18,7 @@ class BottomNavHolderScreen extends StatefulWidget {
   State<BottomNavHolderScreen> createState() => _BottomNavHolderScreenState();
 }
 
-class _BottomNavHolderScreenState extends State< BottomNavHolderScreen> {
-
+class _BottomNavHolderScreenState extends State<BottomNavHolderScreen> {
   final List<Widget> _screens = [
     HomeScreen(),
     CategoryListScreen(),
@@ -27,32 +26,39 @@ class _BottomNavHolderScreenState extends State< BottomNavHolderScreen> {
     WishListScreen(),
   ];
   @override
-  void  initState(){
+  void initState() {
     super.initState();
     Get.find<HomeSliderController>().getHomeSliders();
+    Get.find <CategoryController>().getCategoryList();
   }
+
   Widget build(BuildContext context) {
     return GetBuilder<MainNavController>(
       builder: (mainNavController) {
-        return
-         Scaffold(
+        return Scaffold(
           body: _screens[mainNavController.currentIndex],
-        bottomNavigationBar: NavigationBar(
-         selectedIndex: mainNavController.currentIndex,
+          bottomNavigationBar: NavigationBar(
+            selectedIndex: mainNavController.currentIndex,
             onDestinationSelected: mainNavController.changeIndex,
 
             destinations: [
-        NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-        NavigationDestination(icon: Icon(Icons.dashboard_customize_outlined), label: 'Categories'),
-        NavigationDestination(icon: Icon(Icons.shopping_cart), label: 'Cart'),
-        NavigationDestination(icon: Icon(Icons.outbond_outlined), label: 'Wish List'),
-        ]
-        )
-        ,
+              NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+              NavigationDestination(
+                icon: Icon(Icons.dashboard_customize_outlined),
+                label: 'Categories',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.shopping_cart),
+                label: 'Cart',
+              ),
+              NavigationDestination(
+                icon: Icon(Icons.outbond_outlined),
+                label: 'Wish List',
+              ),
+            ],
+          ),
         );
-
-      }
+      },
     );
-
   }
 }

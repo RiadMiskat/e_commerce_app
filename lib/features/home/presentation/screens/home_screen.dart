@@ -2,6 +2,7 @@ import 'package:e_commerce/app/asset_paths.dart';
 import 'package:e_commerce/features/home/presentation/controllers/home_slider_controller.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/app_bar_icon_button.dart';
 import 'package:e_commerce/features/home/presentation/screens/widgets/home_banner_slider.dart';
+import 'package:e_commerce/features/shared/presentation/controllers/category_controller.dart';
 import 'package:e_commerce/features/shared/presentation/controllers/main_nav_controller.dart';
 import 'package:e_commerce/features/shared/presentation/widget/centered_circular_progress.dart';
 import 'package:flutter/material.dart';
@@ -47,13 +48,14 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 13),
               GetBuilder<HomeSliderController>(
                 builder: (controller) {
-                  if (controller.getSlidersInProgress){
+                  if (controller.getSlidersInProgress) {
                     return SizedBox(
-                        height: 180,
-                        child: CenteredCircularProgress());
+                      height: 180,
+                      child: CenteredCircularProgress(),
+                    );
                   }
                   return HomeBannerSlider(sliders: controller.sliders);
-                }
+                },
               ),
               _buildSectionHeader(
                 title: 'Categories',
@@ -78,17 +80,29 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildCategoryList() {
     return SizedBox(
       height: 120,
-      child: ListView.separated(
-        itemCount: 10,
-        primary: false,
-        shrinkWrap: true,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          return ProductCategoryItem();
-        },
+      child: GetBuilder<CategoryController>(
+        builder: (controller) {
+          if (controller.isInitialLoading) {
+            return CenteredCircularProgress();
+          }
+          return ListView.separated(
+            itemCount:
+                controller.categoryList.length > 10
+                    ? 10
+                    : controller.categoryList.length,
+            primary: false,
+            shrinkWrap: true,
+            scrollDirection: Axis.horizontal,
+            itemBuilder: (context, index) {
+              return ProductCategoryItem(
+                categoryModel: controller.categoryList[index],
+              );
+            },
 
-        separatorBuilder: (context, index) {
-          return SizedBox(width: 10);
+            separatorBuilder: (context, index) {
+              return SizedBox(width: 10);
+            },
+          );
         },
       ),
     );
