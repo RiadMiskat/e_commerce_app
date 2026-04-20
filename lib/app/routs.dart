@@ -1,5 +1,6 @@
 import 'package:e_commerce/features/products/presentation/screens/product_details_screen.dart';
 import 'package:e_commerce/features/products/presentation/screens/product_list_screen.dart';
+import 'package:e_commerce/features/shared/data/models/category_model.dart';
 import 'package:flutter/material.dart';
 import '../features/auth/presentation/screens/sign_in_screen.dart';
 import '../features/auth/presentation/screens/sign_up_screen.dart';
@@ -23,8 +24,8 @@ Route<dynamic>? Function(RouteSettings)? onGenerateRoute = (RouteSettings settin
     screen = BottomNavHolderScreen();
   }
   else if (settings.name ==  ProductListScreen.name) {
-    final category = settings.arguments as String;
-    screen =ProductListScreen(categoryName: category);
+    final CategoryModel category  = settings.arguments as CategoryModel;
+    screen =ProductListScreen(category : category);
   }
   else if (settings.name ==  ProductDetailsScreen.name) {
 

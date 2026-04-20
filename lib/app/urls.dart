@@ -6,4 +6,7 @@ class Urls {
   static const String homeSlidersUrl = '$_baseUrl/slides';
   static String categoryList(int pageNo, int pageSize) =>
       '$_baseUrl/categories?count=$pageSize&page=$pageNo';
+
+  static String productList(int pageNo, int pageSize, String categoryId) =>
+      '$_baseUrl/products?count=$pageSize&page=$pageNo&category=$categoryId';
 }
