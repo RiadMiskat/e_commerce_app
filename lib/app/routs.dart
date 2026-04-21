@@ -28,8 +28,8 @@ Route<dynamic>? Function(RouteSettings)? onGenerateRoute = (RouteSettings settin
     screen =ProductListScreen(category : category);
   }
   else if (settings.name ==  ProductDetailsScreen.name) {
-
-    screen =ProductDetailsScreen();
+  final String productId  = settings.arguments as String;
+    screen =ProductDetailsScreen(productId: productId);
   }
   return MaterialPageRoute(builder: (ctx) => screen);
 };

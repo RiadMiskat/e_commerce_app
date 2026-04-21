@@ -6,6 +6,7 @@ class ProductDetailsModel {
   final List<String> colors;
   final List<String> sizes;
   final int currentPrice;
+  final String rating = '4.5';
 
   ProductDetailsModel({
     required this.id,

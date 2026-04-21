@@ -1,12 +1,19 @@
+import 'package:e_commerce/app/controllers/auth_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:e_commerce/app/app_colors.dart';
+import 'package:http/http.dart';
 
 import '../../../../app/constants.dart';
 
 
-class TotalPriceAndCartSection extends StatelessWidget {
+class TotalPriceAndCartSection extends StatefulWidget {
   const TotalPriceAndCartSection({super.key});
 
+  @override
+  State<TotalPriceAndCartSection> createState() => _TotalPriceAndCartSectionState();
+}
+
+class _TotalPriceAndCartSectionState extends State<TotalPriceAndCartSection> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
@@ -48,4 +55,6 @@ class TotalPriceAndCartSection extends StatelessWidget {
       ),
     );
   }
+
+
 }
